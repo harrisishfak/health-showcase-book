@@ -177,7 +177,7 @@ function Pricing() {
             <em>wherever you are.</em>
           </h1>
           <p className="pricing-hero-desc">
-            Every 2 individuals in your package include one staff seat and one role. Choose your region to get started.
+            Offer CareVirt as part of your monthly care package, create additional value for families, and generate recurring revenue for your centre. Choose your region to get started.
           </p>
 
           <div className="pricing-grid">
@@ -201,7 +201,6 @@ function Pricing() {
                   </div>
                 </div>
                 <p className="price-card-note">Retail price</p>
-                <p className="price-card-note-desc">Offer CareVirt as part of your monthly care package, create additional value for families, and generate recurring revenue for your centre.</p>
               </div>
               <CheckList items={[
                 "1 staff seat per 2 individuals",
