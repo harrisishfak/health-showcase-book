@@ -14,7 +14,6 @@ type Plan = {
   name: string;
   currency: string;
   pricePerIndividual: number;
-  originalPrice?: number;
   signupUrl: string;
   badge: string;
   badgeClass: string;
@@ -24,8 +23,7 @@ const PLANS: Record<string, Plan> = {
   domestic: {
     name: "Pakistan",
     currency: "PKR",
-    pricePerIndividual: 999,
-    originalPrice: 1499,
+    pricePerIndividual: 2000,
     signupUrl: "https://app.carevirt.com/sign_up?tab=provider_organization",
     badge: "Domestic",
     badgeClass: "price-card-badge--green",
@@ -33,7 +31,7 @@ const PLANS: Record<string, Plan> = {
   international: {
     name: "Global Markets",
     currency: "USD",
-    pricePerIndividual: 7,
+    pricePerIndividual: 10,
     signupUrl: "https://app.carevirt.com/sign_up?tab=provider_organization",
     badge: "International",
     badgeClass: "price-card-badge--blue",
@@ -146,16 +144,11 @@ function EstimateModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
               <div className="estimate-row estimate-row--total">
                 <span>Monthly total</span>
                 <div className="estimate-total-price">
-                  {plan.originalPrice && (
-                    <s className="estimate-was">{fmt(count * plan.originalPrice)}</s>
-                  )}
                   <strong>{fmt(monthly)}</strong>
                 </div>
               </div>
             </div>
-            <p className="estimate-note">
-              {plan.currency === "PKR" ? "First-year introductory price." : "Flat rate."} Billed monthly.
-            </p>
+            <p className="estimate-note">Retail price. Billed monthly.</p>
             <Button asChild variant="paper" size="lg" className="estimate-trial-btn">
               <a href={plan.signupUrl}>Get Started Free <ArrowUpRight size={16} /></a>
             </Button>
@@ -199,18 +192,15 @@ function Pricing() {
                 <span>🇵🇰 Pakistan</span>
               </div>
               <div className="price-card-pricing">
-                <div className="price-card-was">
-                  <s>1499 PKR</s>
-                  <span>/ per individual / mo</span>
-                </div>
+                <div className="price-card-was price-card-was--empty" aria-hidden="true" />
                 <div className="price-card-now">
-                  <strong>999</strong>
+                  <strong>2,000</strong>
                   <div className="price-card-unit">
                     <span className="price-card-currency">PKR</span>
                     <span className="price-card-period">/ per individual / mo</span>
                   </div>
                 </div>
-                <p className="price-card-note">First-year introductory price</p>
+                <p className="price-card-note">Retail price</p>
               </div>
               <CheckList items={[
                 "1 staff seat per 2 individuals",
@@ -243,13 +233,13 @@ function Pricing() {
               <div className="price-card-pricing">
                 <div className="price-card-was price-card-was--empty" aria-hidden="true" />
                 <div className="price-card-now">
-                  <strong>$7</strong>
+                  <strong>$10</strong>
                   <div className="price-card-unit">
                     <span className="price-card-currency">USD</span>
                     <span className="price-card-period">/ per individual / mo</span>
                   </div>
                 </div>
-                <p className="price-card-note">Flat rate</p>
+                <p className="price-card-note">Retail price</p>
               </div>
               <CheckList items={[
                 "1 staff seat per 2 individuals",
@@ -338,10 +328,6 @@ function Pricing() {
             {
               q: "Will you help our team get started?",
               a: "Yes. A CareVirt representative helps onboard your center and train staff around their roles. Our team also provides ongoing support. We'll discuss your onboarding timeline during the demo.",
-            },
-            {
-              q: "Is the domestic introductory price guaranteed?",
-              a: "The 999 PKR rate is locked in for your first year. Renewal pricing will be communicated well in advance so you can plan accordingly.",
             },
           ].map((f) => (
             <details className="faq-item" key={f.q}>
