@@ -36,7 +36,7 @@ type FormData = {
   no_of_individuals: string;
   city: string;
   country: string;
-  contact_preference: string;
+  preferred_contacting: string;
   message: string;
 };
 
@@ -44,7 +44,7 @@ const empty: FormData = {
   name: "", email: "", contact_number: "", role: "",
   organization_name: "", organization_type: "",
   inquiry_type: "demo", no_of_individuals: "",
-  city: "", country: "", contact_preference: "", message: "",
+  city: "", country: "", preferred_contacting: "", message: "",
 };
 
 export function InquiryForm() {
@@ -94,7 +94,7 @@ export function InquiryForm() {
       no_of_individuals: Number(formData.no_of_individuals),
       city: formData.city,
       country: formData.country,
-      ...(formData.contact_preference && { contact_preference: formData.contact_preference }),
+      ...(formData.preferred_contacting && { preferred_contacting: formData.preferred_contacting }),
       message: formData.message,
       referral_code: -1,
     };
@@ -208,7 +208,7 @@ export function InquiryForm() {
 
       <div className="inq-field">
         <label htmlFor="contact_preference">How would you like us to contact you?</label>
-        <select id="contact_preference" required value={formData.contact_preference} onChange={e => set("contact_preference", e.target.value)}>
+        <select id="contact_preference" required value={formData.preferred_contacting} onChange={e => set("preferred_contacting", e.target.value)}>
           <option value="" disabled>Select a contact method</option>
           {contactPreferences.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}
         </select>
