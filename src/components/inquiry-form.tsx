@@ -112,6 +112,10 @@ export function InquiryForm() {
       const data = await res.json();
 
       if (res.ok && data.success) {
+         const fbq = (window as any).fbq;
+          if (typeof fbq === "function") {
+            fbq("track", "Lead");
+          }
         setSucceeded(true);
       } else if (res.status === 403 && data.code === "token_expired") {
         setErrors(["Session expired. Please try submitting again."]);
