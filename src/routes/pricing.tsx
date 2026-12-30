@@ -23,7 +23,7 @@ const PLANS: Record<string, Plan> = {
   domestic: {
     name: "Pakistan",
     currency: "PKR",
-    pricePerIndividual: 2000,
+    pricePerIndividual: 1499,
     signupUrl: "https://app.carevirt.com/sign_up?tab=provider_organization",
     badge: "Domestic",
     badgeClass: "price-card-badge--green",
@@ -148,7 +148,7 @@ function EstimateModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
                 </div>
               </div>
             </div>
-            <p className="estimate-note">Retail price. Billed monthly.</p>
+            <p className="estimate-note">Billed monthly.</p>
             <Button asChild variant="paper" size="lg" className="estimate-trial-btn">
               <a href={plan.signupUrl}>Get Started Free <ArrowUpRight size={16} /></a>
             </Button>
@@ -200,7 +200,7 @@ function Pricing() {
                     <span className="price-card-period">/ per individual / mo</span>
                   </div>
                 </div>
-                <p className="price-card-note">Retail price</p>
+                <p className="price-card-note">Billed monthly.</p>
               </div>
               <CheckList items={[
                 "1 staff seat per 2 individuals",
@@ -239,7 +239,7 @@ function Pricing() {
                     <span className="price-card-period">/ per individual / mo</span>
                   </div>
                 </div>
-                <p className="price-card-note">Retail price</p>
+                <p className="price-card-note">Billed monthly.</p>
               </div>
               <CheckList items={[
                 "1 staff seat per 2 individuals",
