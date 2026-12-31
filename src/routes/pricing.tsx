@@ -194,7 +194,7 @@ function Pricing() {
               <div className="price-card-pricing">
                 <div className="price-card-was price-card-was--empty" aria-hidden="true" />
                 <div className="price-card-now">
-                  <strong>2,000</strong>
+                  <strong>1499</strong>
                   <div className="price-card-unit">
                     <span className="price-card-currency">PKR</span>
                     <span className="price-card-period">/ per individual / mo</span>
